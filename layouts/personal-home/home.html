@@ -17,6 +17,7 @@
         <h1>Youngho Kim</h1>
         <p>Hi! I am an M.S. student in Mechanical Engineering at <a href="https://www.kaist.ac.kr/">KAIST</a>, advised by Prof. Kuk-Jin Yoon.</p>
         <p>I received my B.S. in Mechanical Engineering with a minor in Computer Science from KAIST, graduating <em>summa cum laude</em>.</p>
+        <p>My goal is to realize general-purpose embodied intelligence with human-level generality, enabling robots to assist or replace humans in hazardous environments.</p>
         <nav class="profile-links" aria-label="Contact and profiles">
           {{ $links := hugo.Data.authors.me.links }}
           {{ range slice "Email" "CV" "Scholar" "Twitter" "GitHub" }}
@@ -32,7 +33,7 @@
 
     <section id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research Interests</h2>
-      <p>I aim to develop <strong>embodied intelligence systems</strong> that connect perception to action <strong>as efficiently as humans do.</strong> My research focuses on complementary multimodal perception, robust visual representation learning, and connecting perceptual representations to robot decision-making. My recent research has focused on:</p>
+      <p>Generality is learning a desired <strong>mapping</strong> from the <strong>observation space</strong> to the <strong>action space</strong>, given a <strong>finite</strong> set of observation–action pairs. My research interests lie in how to construct the observation space with appropriate sensory inputs and how to learn reactive and robust observation-to-action mappings. Specifically, I am interested in learning representations that enable robots to <u>respond promptly to task-relevant changes</u>, such as changes in object positions during task execution, while remaining <u>robust to task-irrelevant variations</u>, such as changes in camera viewpoints. I am also interested in how to <u>design perception systems</u> that facilitate scene understanding in both static and dynamic environments.</p>
       <div class="research-grid">
         {{ range hugo.Data.research }}
           <article class="research-card">

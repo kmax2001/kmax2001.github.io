@@ -1,5 +1,5 @@
 ---
-title: "GoStop: Reinforcement Learning for Adaptive Temporal Aggregation"
+title: "GoStop: Reinforcement Learning for Adaptive Temporal Aggregation in Event-Based Feature Tracking"
 authors:
   - Youngho Kim
   - Hoonhee Cho
