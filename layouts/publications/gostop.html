@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="GoStop learns when to accumulate events and when to track, using reinforcement learning for adaptive temporal aggregation. ECCV 2026.">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with .Resources.GetMatch "method.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  {{ $style := resources.Get "css/gostop.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+</head>
+<body>
+  <nav class="project-nav" aria-label="Project navigation"><a href="{{ "/" | relURL }}">← Youngho Kim</a><div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#demo">Demo</a><a href="#bibtex">BibTeX</a></div></nav>
+  <header class="hero">
+    <div class="container narrow center">
+      <h1 class="title"><span class="accent">GoStop</span>: Reinforcement Learning for Adaptive Temporal Aggregation in Event-Based Feature Tracking</h1>
+      <div class="authors">{{ range $i, $author := .Params.authors }}<span>{{ $author }}{{ if lt $i 2 }}<sup>*</sup>{{ end }}</span>{{ end }}</div>
+      <div class="affils">KAIST</div>
+      <div class="venue">{{ .Params.publication_short }}</div>
+      <div class="note">* Equal contribution</div>
+      <div class="links">
+        <a class="btn" href="https://arxiv.org/pdf/2607.15699">Paper ↗</a>
+        <a class="btn" href="https://arxiv.org/abs/2607.15699">arXiv ↗</a>
+        <a class="btn" href="https://github.com/kmax2001/GoSTOP">Code ↗</a>
+        <a class="btn" href="https://huggingface.co/datasets/kmax2001/DEFT">Dataset ↗</a>
+        <a class="btn" href="https://huggingface.co/kmax2001/gostop">Weights ↗</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <figure>
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" aria-label="GoStop supplementary video"{{ with .Resources.GetMatch "overview-poster.jpg" }} poster="{{ .RelPermalink }}"{{ end }}>
+              {{ with .Resources.GetMatch "overview.mp4" }}<source src="{{ .RelPermalink }}" type="video/mp4">{{ end }}
+              {{ with .Resources.GetMatch "overview.mp4" }}<a href="{{ .RelPermalink }}">Download the GoStop video</a>{{ end }}
+            </video>
+          </div>
+          <figcaption class="center"><strong>Learning when to Go and when to Stop.</strong> Adaptive event accumulation for feature tracking under changing motion.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="alt" id="abstract"><div class="container narrow">
+      {{ $parts := split .RawContent "## BibTeX" }}
+      {{ index $parts 0 | .RenderString (dict "display" "block") }}
+    </div></section>
+    <section id="method"><div class="container">
+      <h2>Method</h2>
+      <figure>
+        {{ with .Resources.GetMatch "method.png" }}<img src="{{ .RelPermalink }}" alt="GoStop framework for reinforcement learning based adaptive event accumulation and feature tracking" loading="lazy">{{ end }}
+        <figcaption><strong>Adaptive temporal aggregation.</strong> A reinforcement learning agent uses motion cues to decide whether to continue accumulating events or perform tracking inference, replacing fixed accumulation rules with a learned policy.</figcaption>
+      </figure>
+    </div></section>
+    <section class="alt"><div class="container narrow">
+      <h2>Contributions</h2>
+      <ul class="contrib">
+        <li><strong>Learning when to track.</strong> Event accumulation is formulated as a sequential decision-making problem.</li>
+        <li><strong>Plug-and-play adaptation.</strong> The temporal policy integrates with existing event-based feature trackers.</li>
+        <li><strong>Dynamic motion evaluation.</strong> The DEFT dataset evaluates tracking robustness under dynamic motion distributions.</li>
+      </ul>
+    </div></section>
+    <section><div class="container narrow center">
+      <h2>DEFT Dataset</h2>
+      <p>Explore Dynamic Event-based Tracking (DEFT), and use the released code and pretrained weights to reproduce GoStop.</p>
+      <div class="links"><a class="btn" href="https://huggingface.co/datasets/kmax2001/DEFT">Explore DEFT ↗</a><a class="btn" href="https://github.com/kmax2001/GoSTOP#evaluation">Evaluation instructions ↗</a></div>
+    </div></section>
+    <section class="alt" id="bibtex"><div class="container narrow">
+      <h2>BibTeX</h2>
+      <div class="bib">
+        <button class="copy" type="button" aria-label="Copy BibTeX citation">Copy</button>
+        {{ index $parts 1 | .RenderString (dict "display" "block") }}
+      </div>
+      <p class="copy-status note" role="status" aria-live="polite"></p>
+    </div></section>
+  </main>
+  <footer class="center"><div class="container">Layout adapted from <a href="https://vmvla.github.io/">VM-VLA</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{{ "/#publications" | relURL }}">Back to publications</a>.</div></footer>
+  <script>
+    document.querySelector('.copy').addEventListener('click', async () => {
+      const status = document.querySelector('.copy-status');
+      const citation = document.querySelector('.bib code');
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        status.textContent = 'Citation copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Citation selected. Press Ctrl+C or Command+C to copy.';
+      }
+    });
+  </script>
+</body>
+</html>

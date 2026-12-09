@@ -56,6 +56,7 @@
           {{ range .Params.links }}
             {{ if eq .type "pdf" }}{{ $primary = .url }}{{ end }}
           {{ end }}
+          {{ if .Params.project_page }}{{ $primary = .RelPermalink }}{{ end }}
           <article class="publication">
             {{ $thumbnail := false }}
             {{ range slice "featured.gif" "featured.webp" "featured.png" "featured.jpg" "featured.jpeg" }}
