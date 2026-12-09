@@ -36,22 +36,12 @@
 
     <section class="panel" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research Interests</h2>
-      <p>Generality is learning a desired <strong>mapping</strong> from the <strong>observation space</strong> to the <strong>action space</strong>, given a <strong>finite</strong> set of observation–action pairs. My research interests lie in how to construct the observation space with appropriate sensory inputs and how to learn reactive and robust observation-to-action mappings. Specifically, I am interested in learning representations that enable robots to <u>respond promptly to task-relevant changes</u>, such as changes in object positions during task execution, while remaining <u>robust to task-irrelevant variations</u>, such as changes in camera viewpoints. I am also interested in how to <u>design perception systems</u> that facilitate scene understanding in both static and dynamic environments.</p>
-      <div class="research-grid">
-        {{ range hugo.Data.research }}
-          <article class="research-card">
-            {{ if .image }}
-              <div class="research-media">
-                <img src="{{ .image | relURL }}" alt="{{ .image_alt | default .title }}" loading="lazy" decoding="async">
-              </div>
-            {{ else }}
-              <div class="research-media research-media-empty" aria-hidden="true"></div>
-            {{ end }}
-            <h3>{{ .title }}</h3>
-            <p>{{ .description }}</p>
-          </article>
-        {{ end }}
-      </div>
+      <p>Generality is learning a desired <strong>mapping</strong> from the <strong>observation space</strong> to the <strong>action space</strong>, given a <strong>finite</strong> set of observation–action pairs. My research interests lie in how to construct the observation space with appropriate sensory inputs and how to learn reactive and robust observation-to-action mappings. Specifically, I am interested in:</p>
+      <ul>
+        <li>reactive policy to respond promptly to task-relevant changes during task execution.</li>
+        <li>learning representation which is robust to task-irrelevant variations, such as camera viewpoints.</li>
+        <li>how to design perception systems that facilitate scene understanding in both static and dynamic environments.</li>
+      </ul>
     </section>
 
     <section class="panel" id="publications" aria-labelledby="publications-title">
@@ -60,7 +50,7 @@
         <p class="contribution">* Equal contribution</p>
       </div>
       <div class="publications">
-        {{ range (where site.RegularPages "Section" "publications").ByDate.Reverse }}
+        {{ range (where site.RegularPages "Section" "publications").ByWeight }}
           {{ $paper := . }}
           {{ $primary := .RelPermalink }}
           {{ range .Params.links }}

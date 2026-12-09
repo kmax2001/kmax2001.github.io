@@ -1,6 +1,9 @@
 ---
 title: Publications
 cms_exclude: true
+cascade:
+  params:
+    share: false
 
 # View.
 view: citation

@@ -14,7 +14,3 @@ main:
   - name: Awards
     url: /#awards
     weight: 40
-
-  - name: CV
-    url: /uploads/CV.pdf
-    weight: 50

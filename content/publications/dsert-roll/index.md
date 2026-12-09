@@ -17,6 +17,7 @@ publishDate: "2026-01-01T00:00:00Z"
 publication_types: ["paper-conference"]
 publication: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026"
 publication_short: "CVPR 2026"
+weight: 6
 featured: true
 links:
   - type: custom
