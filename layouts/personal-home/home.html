@@ -15,7 +15,7 @@
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
   <main class="page">
-    <header class="profile">
+    <header class="panel profile">
       <div class="introduction">
         <h1>Youngho Kim</h1>
         <p>Hi! I am an M.S. student in Mechanical Engineering at <a href="https://www.kaist.ac.kr/">KAIST</a>, advised by Prof. Kuk-Jin Yoon.</p>
@@ -34,7 +34,7 @@
       <img class="portrait" src="{{ "media/authors/me.jpg" | relURL }}" alt="Youngho Kim" width="240" height="280" fetchpriority="high">
     </header>
 
-    <section id="research" aria-labelledby="research-title">
+    <section class="panel" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research Interests</h2>
       <p>Generality is learning a desired <strong>mapping</strong> from the <strong>observation space</strong> to the <strong>action space</strong>, given a <strong>finite</strong> set of observation–action pairs. My research interests lie in how to construct the observation space with appropriate sensory inputs and how to learn reactive and robust observation-to-action mappings. Specifically, I am interested in learning representations that enable robots to <u>respond promptly to task-relevant changes</u>, such as changes in object positions during task execution, while remaining <u>robust to task-irrelevant variations</u>, such as changes in camera viewpoints. I am also interested in how to <u>design perception systems</u> that facilitate scene understanding in both static and dynamic environments.</p>
       <div class="research-grid">
@@ -52,8 +52,11 @@
           </article>
         {{ end }}
       </div>
-      <div class="publication-heading" id="publications">
-        <h3>Publications</h3>
+    </section>
+
+    <section class="panel" id="publications" aria-labelledby="publications-title">
+      <div class="publication-heading">
+        <h2 id="publications-title">Publications</h2>
         <p class="contribution">* Equal contribution</p>
       </div>
       <div class="publications">
@@ -99,7 +102,7 @@
       </div>
     </section>
 
-    <section class="awards" id="awards" aria-labelledby="awards-title">
+    <section class="panel awards" id="awards" aria-labelledby="awards-title">
       <h2 id="awards-title">Awards &amp; Honors</h2>
       <dl>
         <div><dt>2024</dt><dd>KAIST ME, Dean's List Award <span>Top 3% of ME students</span></dd></div>
