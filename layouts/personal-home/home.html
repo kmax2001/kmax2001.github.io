@@ -6,6 +6,9 @@
   <title>Youngho Kim</title>
   <meta name="description" content="Youngho Kim is an M.S. student at KAIST researching event-based vision, human pose estimation, and robot intelligence.">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap">
   {{ $style := resources.Get "css/home.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 </head>
@@ -105,7 +108,6 @@
         <div><dt>2019</dt><dd>KAIST, Freshman Dean's List Award <span>Top 3% of freshman students</span></dd></div>
       </dl>
     </section>
-    <footer>Layout inspired by <a href="https://rureadyo.github.io/">Sungjae Park</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</footer>
   </main>
 </body>
 </html>
