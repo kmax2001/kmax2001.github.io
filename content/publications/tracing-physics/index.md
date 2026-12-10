@@ -1,5 +1,5 @@
 ---
-title: "Tracing Physics Through Vision-Language-Action Models: How Object Dynamics Reach the Action"
+title: "Physics conditioned VLA (Under Review)"
 authors:
   - Youngho Kim
   - Jae-Young Kang

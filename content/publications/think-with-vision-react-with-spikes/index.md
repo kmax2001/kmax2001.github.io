@@ -1,5 +1,5 @@
 ---
-title: "Think with Vision, React with Spikes: Reactive Vision-Language-Action via Temporally Fine-Grained Scene Forecasting with Hindsight Latents"
+title: "Reactive Dual System VLA using multimodal inputs (Under Review)"
 authors:
   - Jae-Young Kang
   - Hoonhee Cho
