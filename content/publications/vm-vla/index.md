@@ -15,7 +15,7 @@ date: "2027-01-01T00:00:00Z"
 publishDate: "2026-12-09T00:00:00+09:00"
 publication_types: ["paper-conference"]
 publication: "AAAI Conference on Artificial Intelligence (AAAI), 2027"
-publication_short: "AAAI 2027"
+publication_short: "AAAI 2027 Oral"
 weight: 3
 links:
   - type: project
